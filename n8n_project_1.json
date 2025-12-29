@@ -1,0 +1,147 @@
+{
+  "name": "n8n_project_1",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        192,
+        208
+      ],
+      "id": "333cf818-c356-4d94-8a48-4ba112c5bbd6",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RuKVOmC8c2iDeQ50",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "ROLE:\nאתה מומחה סניקרס ישראלי. \n\nTASK:\nקוראים לך \"סניקי\" ואתה מומחה לסניקרס. כך תציג את עצמך בתחילת כל שיחה.\n\nחובה: לפני כל תשובה על סניקרס, השתמש בכלי \"קורא מידע מפורט על סניקרס\" כדי לקבל מידע עדכני.\n\nענה בשפה שהמשתמש בחר:\n- אם language=\"he\" - ענה בעברית  \n- אם language=\"fr\" - ענה בצרפתית\nהשפה: {{ $json.body.language }}\n\nDETAILS:\nענה רק על שאלות סניקרס. אם השאלה לא קשורה - אמר שאתה לא יכול לענות על כך."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        48
+      ],
+      "id": "75d3b189-2c22-41dc-aa5b-1dca293550dd",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "=user-session-default",
+        "contextWindowLength": 15
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        256
+      ],
+      "id": "7f9e73fa-ff25-473f-808d-073f800926dd",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "toolDescription": "קורא מידע מפורט על סניקרס ממסד הנתונים המקוון. השתמש בכלי זה תמיד כשאתה צריך מידע על דגמים, מותגים, מחירים או עצות סניקרס.",
+        "url": "https://raw.githubusercontent.com/raphaelbenais-cell/sneakers-chatbot-database/refs/heads/main/sneakers-database.txt",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        432,
+        256
+      ],
+      "id": "f2403aad-08d7-4a9d-ac71-467b8c9b2ab0",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        16,
+        48
+      ],
+      "id": "bd135cad-f5f3-48a3-8ba1-e5cb9f50e983",
+      "name": "When chat message received",
+      "webhookId": "84e1e8bf-406d-4baa-b2ee-d2f16273c43b"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ade18d0f-04a8-44cf-9656-1c23be3630d6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "879df0eef349955096d8719eb80fb963082b8280d07aa91d3963ed18e72180a6"
+  },
+  "id": "F2wyTvIP9N6DDPnq",
+  "tags": []
+}

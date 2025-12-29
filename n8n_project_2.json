@@ -1,0 +1,335 @@
+{
+  "name": "n8n_project_2",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "ברכת יום הולדת",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "receiver name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "creator name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "the receiver's gender",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "subjects that will be include in the greeting",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "receiver's email address",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -128,
+        -16
+      ],
+      "id": "b444406d-4ee1-40a9-bd02-255b89e23141",
+      "name": "On form submission",
+      "webhookId": "858d0fcf-285f-46b6-a49e-a85e6b3b569e"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json['subjects that will be include in the greeting'] }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        80,
+        -16
+      ],
+      "id": "8c114a25-f548-4622-b72e-90e5d85e5215",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        16,
+        112
+      ],
+      "id": "dc90a22b-4e43-4e25-887e-024bd31dca1b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RuKVOmC8c2iDeQ50",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combineBySql",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        400,
+        -176
+      ],
+      "id": "ada7c984-b1cd-4b58-88d5-cac52103cf7f",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appoNZGGYfgfKNhDm",
+          "mode": "list",
+          "cachedResultName": "n8n_project2",
+          "cachedResultUrl": "https://airtable.com/appoNZGGYfgfKNhDm"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblnG3PgkzF84ZaYt",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appoNZGGYfgfKNhDm/tblnG3PgkzF84ZaYt"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Receiver's Name": "={{ $json['receiver name'] }}",
+            "Creator's name": "={{ $json['creator name'] }}",
+            "Receiver's gender": "={{ $json['the receiver\\'s gender'] }}",
+            "Subjects": "={{ $json['subjects that will be include in the greeting'] }}",
+            "AI": "={{ $json.text }}",
+            "Receiver's emeail": "={{ $json['receiver\\'s email address'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Receiver's Name",
+              "displayName": "Receiver's Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Creator's name",
+              "displayName": "Creator's name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Receiver's gender",
+              "displayName": "Receiver's gender",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Subjects",
+              "displayName": "Subjects",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "AI",
+              "displayName": "AI",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Receiver's emeail",
+              "displayName": "Receiver's emeail",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        608,
+        -176
+      ],
+      "id": "edb4943f-2228-4491-97e3-bcf7e5f2fc48",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "cedugK40Z40xxDs7",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "subject": "Birthday's Greeting",
+        "textContent": "Hello {{ $json.fields['Receiver\\'s Name'] }},  {{ $json.fields['Creator\\'s Name'] }} created a birthday greeting just for you.",
+        "sender": "={{ $json.fields['Receiver\\'s emeail'] }}",
+        "receipients": "={{ $json.fields['Receiver\\'s emeail'] }}",
+        "additionalFields": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.sendInBlue",
+      "typeVersion": 1,
+      "position": [
+        816,
+        -176
+      ],
+      "id": "6ce02a00-fa8a-4234-848d-fb9529cdc846",
+      "name": "Send a transactional email",
+      "credentials": {
+        "sendInBlueApi": {
+          "id": "AvR2kptnNiVOKNou",
+          "name": "Brevo account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Success!",
+        "completionMessage": "=You're greeting is ready!",
+        "limitWaitTime": "={{ false }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        -160
+      ],
+      "id": "f5b96bb6-f48e-4f02-adad-020c6f7db89d",
+      "name": "Form",
+      "webhookId": "4f8df253-2a7c-4b94-ad48-da632a947bd0"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Send a transactional email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a transactional email": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9bdbba78-7728-4f50-af31-b84cbe9ca6d2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "879df0eef349955096d8719eb80fb963082b8280d07aa91d3963ed18e72180a6"
+  },
+  "id": "JA3YIarg4yW3Wu2j",
+  "tags": []
+}

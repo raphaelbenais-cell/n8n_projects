@@ -1,0 +1,73 @@
+:root {
+  direction: rtl;
+
+  /* ===== BRAND COLORS ===== */
+  --chat--color-primary: #f97316;                 /* Main orange */
+  --chat--color-primary-shade-50: #fed7aa;        /* Light orange */
+  --chat--color-primary-shade-100: #ea580c;       /* Dark orange */
+
+  --chat--color-secondary: #3b82f6;               /* User blue */
+  --chat--color-secondary-shade-50: #dbeafe;      /* Light blue */
+
+  /* ===== NEUTRALS ===== */
+  --chat--color-white: #ffffff;
+  --chat--color-light: #f9fafb;                   /* App background */
+  --chat--color-light-shade-50: #f3f4f6;
+  --chat--color-light-shade-100: #e5e7eb;
+
+  --chat--color-medium: #d1d5db;
+  --chat--color-dark: #374151;                    /* Main text */
+  --chat-color-text: #374151;
+
+  --chat--color-disabled: #9ca3af;
+  --chat--color-typing: #6b7280;
+
+  /* ===== LAYOUT ===== */
+  --chat--spacing: 1rem;
+  --chat--border-radius: 0.75rem;
+  --chat--transition-duration: 0.15s;
+
+  --chat--window--width: 400px;
+  --chat--window--height: 600px;
+
+  /* ===== HEADER ===== */
+  --chat--header-height: auto;
+  --chat--header-font: var(--chat--font);
+  --chat--header--padding: var(--chat--spacing);
+  --chat--header--background: #f97316;
+  --chat--header--color: #ffffff;
+  --chat--header--border-top: none;
+  --chat--header--border-bottom: none;
+
+  --chat--heading--font-size: 1.5rem;
+  --chat--subtitle--font-size: 0.875rem;
+  --chat--subtitle--line-height: 1.8;
+
+  /* ===== INPUT ===== */
+  --chat--textarea--height: 50px;
+
+  /* ===== MESSAGES ===== */
+  --chat--message--font-size: 0.875rem;
+  --chat--message--padding: 0.75rem 1rem;
+  --chat--message--border-radius: 1rem;
+  --chat--message-line-height: 1.6;
+
+  /* Bot message */
+  --chat--message--bot--background: #ffffff;
+  --chat--message--bot--color: #374151;
+  --chat--message--bot--border: 1px solid #e5e7eb;
+
+  /* User message */
+  --chat--message--user--background: #3b82f6;
+  --chat--message--user--color: #ffffff;
+  --chat--message--user--border: none;
+
+  --chat--message--pre--background: rgba(0, 0, 0, 0.05);
+
+  /* ===== TOGGLE BUTTON ===== */
+  --chat--toggle--background: #f97316;
+  --chat--toggle--hover--background: #ea580c;
+  --chat--toggle--active--background: #c2410c;
+  --chat--toggle--color: #ffffff;
+  --chat--toggle--size: 64px;
+}
